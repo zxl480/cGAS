@@ -38,7 +38,7 @@ This repository contains Molecular Dynamics (MD) simulation setups, execution sc
 ### MD Simulation
 Each species folder is divided into `Preparation` and `run`.
 - **Preparation**: Contains the necessary files for system building:
-  - **ligand**: Shell scripts for ligand parameterization (e.g., Antechamber, Parmchk).
+  - **ligand**: Shell scripts for ligand parameterization.
   - **receptor**: Structures processed through tools like H++ for optimal protonation states.
   - **tleap**: Input files for the `tleap` module to build the topology and coordinates, including ion concentration calculations.
 - **run**: Contains the simulation input files (`.in`) and submission scripts (`.sh`).
