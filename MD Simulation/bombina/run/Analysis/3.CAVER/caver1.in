@@ -1,0 +1,12 @@
+parm ../../complex.parm7
+
+trajin ../../md_1/MD_200ns.nc
+autoimage
+rms fit:3-365
+strip :WAT
+strip :Na+
+strip :Cl-
+
+# �ȵ���Ϊ frame.pdb.1, frame.pdb.2, ...
+trajout 1/frame.pdb pdb multi namefmt %d
+run

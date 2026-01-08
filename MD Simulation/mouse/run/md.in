@@ -1,0 +1,27 @@
+100 ns NPT MD
+
+&cntrl
+  ig = -1,        ! 伪随机数种子（基于系统时间随机生成）
+  irest = 1,      ! 从检查点文件重启模拟
+  ntx = 5,        ! 以ASCII格式读取坐标和速度
+  cut = 10,       ! 非键相互作用截断距离（10 ?）
+  ntc = 2,        ! 用SHAKE算法约束含氢键的键长
+  ntf = 2,        ! 力计算中忽略含氢键的振动
+  ! Note: SHAKE set for TIP-type waters (e.g. TIP3P)
+  ntb = 2,        ! 周期性边界条件（PBC）
+  ntp = 1,        ! 各向同性压力调节
+  barostat = 2,   ! 蒙特卡洛压力调节器（适合GPU加速）
+  mcbarint = 1000,! 每1000步尝试一次体积调整
+  pres0 = 1.0,    ! 目标压力（1 bar）
+  taup = 2.0,     ! 压力弛豫时间（2 ps）
+  ntt = 3,        ! 用Langevin热浴控温
+  gamma_ln = 5.0, ! 碰撞频率（5 ps?1）
+  temp0 = 300.0,  ! 目标温度（300 K）
+  dt = 0.002,     ! 时间步长（2 fs）
+  nstlim = 100000000, ! 总模拟步数（200 ns）
+  ntpr = 200000,  ! 每400 ps输出一次能量信息
+  ntwx = 200000,  ! 每400 ps保存一次轨迹
+  ntwr = 200000,  ! 每400 ps保存一次重启文件
+  iwrap = 1,      ! 将坐标折叠到主盒子内
+  ioutfm = 1,     ! 轨迹格式：二进制NetCDF
+/

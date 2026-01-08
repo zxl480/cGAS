@@ -1,0 +1,7 @@
+parm ../../complex.parm7
+trajin ../../md_1/MD_200ns.nc
+autoimage
+reference ../../md_1/MD_200ns.nc 1
+
+# 仅蛋白 backbone（N,CA,C）RMSD，质量加权
+rms reference :3-362@N,CA,C mass out rmsd.rms

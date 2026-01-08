@@ -1,0 +1,24 @@
+source leaprc.protein.ff14SB
+source leaprc.water.tip3p
+source leaprc.gaff2
+
+loadAmberParams ../ligand/ATP.frcmod
+ATP_mol2 = loadMol2 ../ligand/ATP.mol2
+
+loadAmberParams ../ligand/GTP.frcmod
+GTP_mol2 = loadMol2 ../ligand/GTP.mol2
+
+protein = loadPdb ../receptor/H++/0.15_80_10_pH7.0_chicken1.pdb
+
+MG = loadpdb ../MG.pdb
+
+system = combine{ATP_mol2 GTP_mol2 protein MG}
+
+solvateBox system TIP3PBOX 10.0
+
+addIons system Na+ 0
+addIons system Cl- 0
+
+saveAmberParm system complex.parm7 complex.rst7
+savePdb system complex.pdb
+quit

@@ -1,0 +1,10 @@
+parm   ../../complex.parm7
+trajin ../../md_1/MD_200ns.nc
+autoimage
+
+# 在 rms 动作里直接指定 first（以第一帧骨架对齐）
+rms first :3-355@N,CA,C mass
+
+trajout md_fit.nc netcdf
+atomicfluct out rmsf_backbone.dat :3-355@N,CA,C byres
+go

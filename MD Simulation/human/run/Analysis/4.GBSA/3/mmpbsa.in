@@ -1,0 +1,17 @@
+&general
+  startframe=301, endframe=500, interval=1,
+  verbose=2,
+  strip_mask=':WAT,Na+,Cl-'
+/
+
+&gb
+  igb=5,
+  saltcon=0.150,
+/
+
+&decomp
+  idecomp=3,
+  dec_verbose=0,                                 
+  print_res="1-2,139-144",
+  csv_format=1,
+/
